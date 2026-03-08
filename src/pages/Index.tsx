@@ -45,13 +45,13 @@ const Index = () => {
 
         {/* States */}
         {loading && (
-          <div className="flex justify-center py-12">
+          <div className="flex justify-center py-12" aria-label="loading-spinner">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         )}
 
         {error && (
-          <p className="text-center text-sm text-destructive">{error}</p>
+          <p className="text-center text-sm text-destructive" aria-label="error-message">{error}</p>
         )}
 
         {!loading && !error && rankings.length > 0 && (

@@ -45,14 +45,14 @@ export function RankingResults({ rankings, cityName }: RankingResultsProps) {
             {grouped[date]
               .sort((a, b) => b.rank - a.rank)
               .map((item) => (
-                <Card key={`${date}-${item.activity}`} className="border-border bg-card shadow-sm">
+                <Card key={`${date}-${item.activity}`} className="border-border bg-card shadow-sm" aria-label="activity-card">
                   <CardContent className="flex items-center gap-3 p-4">
                     <div className="shrink-0 text-muted-foreground">{activityIcons[item.activity]}</div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-card-foreground">{item.activity}</p>
-                      <p className="text-xs text-muted-foreground truncate">{item.reasoning}</p>
+                      <p className="text-sm font-medium text-card-foreground" aria-label="activity-name">{item.activity}</p>
+                      <p className="text-xs text-muted-foreground truncate" aria-label="activity-reasoning">{item.reasoning}</p>
                     </div>
-                    <Badge variant="outline" className={`shrink-0 font-bold text-xs ${rankColor(item.rank)}`}>
+                    <Badge variant="outline" className={`shrink-0 font-bold text-xs ${rankColor(item.rank)}`} aria-label="activity-rank">
                       {item.rank}/10
                     </Badge>
                   </CardContent>
