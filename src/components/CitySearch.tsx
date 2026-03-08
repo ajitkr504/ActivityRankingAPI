@@ -64,7 +64,8 @@ export function CitySearch({ onSelect }: CitySearchProps) {
         <ul className="absolute z-50 mt-1 w-full rounded-xl border border-border bg-popover shadow-lg overflow-hidden">
           {results.map((city) => (
             <li key={city.id}>
-              <button
+            <button
+                aria-label="city-suggestion"
                 className="flex items-center gap-3 w-full px-4 py-3 text-left text-sm hover:bg-accent transition-colors"
                 onClick={() => {
                   onSelect(city);
