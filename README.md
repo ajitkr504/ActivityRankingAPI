@@ -1,24 +1,8 @@
-# Welcome to your Lovable project
 
-## Project info
-
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
 
 **Use your preferred IDE**
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
 Follow these steps:
 
@@ -42,32 +26,92 @@ npm run dev
 - Click the "Edit" button (pencil icon) at the top right of the file view.
 - Make your changes and commit the changes.
 
-**Use GitHub Codespaces**
+# Activity Ranking – Test Suite
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This directory contains BDD specs, Appium automated tests, and a manual test script for the Activity Ranking feature.
 
-## What technologies are used for this project?
+## Structure
 
-This project is built with:
+```
+tests/
+├── bdd/
+│   └── activity-ranking.feature     # Gherkin BDD scenarios
+├── appium/
+│   ├── wdio.conf.ts                 # WebDriverIO + Appium 2.x config
+│   └── specs/
+│       └── activity-ranking.spec.ts # Automated test implementations
+├── manual/
+│   └── MANUAL_TEST_SCRIPT.md        # Step-by-step manual test script
+└── README.md                        # This file
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Prerequisites
 
-## How can I deploy this project?
+1. **Node.js 18+** and **npm**
+2. **Appium 2.x** installed globally:
+   ```bash
+   npm install -g appium
+   ```
+3. **Appium drivers** installed:
+   ```bash
+   appium driver install uiautomator2   # Android
+   appium driver install xcuitest        # iOS
+   ```
+4. **Android SDK** with an emulator (e.g. Pixel 7 API 34) or a connected device
+5. **Xcode** (macOS only) for iOS testing
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Running Automated Tests
 
-## Can I connect a custom domain to my Lovable project?
+### 1. Install dependencies
 
-Yes, you can!
+```bash
+npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter webdriverio
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### 2. Start Appium server
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```bash
+appium --use-drivers=uiautomator2,xcuitest
+```
+
+### 3. Build the app
+
+For a WebView-based mobile app (e.g. Capacitor):
+```bash
+npm run build
+npx cap sync
+```
+
+### 4. Run tests
+
+**Android:**
+```bash
+PLATFORM=Android DEVICE_NAME="Pixel_7_API_34" APP_PATH="./android/app/build/outputs/apk/debug/app-debug.apk" \
+  npx wdio tests/appium/wdio.conf.ts
+```
+
+**iOS:**
+```bash
+PLATFORM=iOS DEVICE_NAME="iPhone 15" APP_PATH="./ios/App/build/App.app" \
+  npx wdio tests/appium/wdio.conf.ts
+```
+
+## Adding Accessibility IDs
+
+For the Appium tests to work, add `aria-label` attributes to key elements in the React components. The tests use these locators:
+
+| Accessibility ID | Element |
+|------------------|---------|
+| `City search` | Search input field |
+| `city-suggestion` | Each autocomplete suggestion item |
+| `activity-card` | Each ranking result card |
+| `activity-name` | Activity name text within a card |
+| `activity-rank` | Rank badge within a card |
+| `activity-reasoning` | Reasoning text within a card |
+| `loading-spinner` | Loading indicator |
+| `error-message` | Error message text |
+
+## Running Manual Tests
+
+Open `tests/manual/MANUAL_TEST_SCRIPT.md` and follow the step-by-step instructions on physical devices or emulators.
+
